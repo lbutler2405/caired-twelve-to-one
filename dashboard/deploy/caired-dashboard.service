@@ -1,0 +1,39 @@
+# systemd unit for the dashboard on the PC that holds the weights. It listens on 127.0.0.1 only and
+# is reached through an access-controlled tunnel (for example Cloudflare Access or Tailscale), which
+# must require a named login, use TLS, limit request bodies to about 40 MB and time out slow requests.
+# Edit the paths and user, copy to /etc/systemd/system/ and run: systemctl enable --now caired-dashboard
+[Unit]
+Description=CAIRED ECG dashboard (research use only)
+After=network.target
+
+[Service]
+Type=simple
+User=caired
+WorkingDirectory=/opt/caired/dashboard
+ExecStart=/opt/caired/.venv/bin/python -m caired_dash.server
+Environment=CAIRED_ROOT=/opt/caired
+Environment=CAIRED_TMP=%t/caired-dashboard
+Environment=CAIRED_THREADS=4
+# Environment=CAIRED_DASH_HOSTNAMES=ecg.example.org
+# EnvironmentFile=/etc/caired-dashboard.env   (CAIRED_DASH_USER and CAIRED_DASH_PASSWORD)
+RuntimeDirectory=caired-dashboard
+RuntimeDirectoryMode=0700
+Restart=on-failure
+RuntimeMaxSec=1d
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressAllow=localhost
+IPAddressDeny=any
+MemoryMax=6G
+CPUQuota=400%
+TasksMax=256
+
+[Install]
+WantedBy=multi-user.target

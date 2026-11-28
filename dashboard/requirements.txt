@@ -1,0 +1,10 @@
+# Same versions as the analysis environment (env/venv-freeze-20261118.txt)
+tensorflow==2.20.0
+keras==3.12.0
+numpy==2.3.5
+scipy==1.16.3
+pandas==2.3.3
+matplotlib==3.10.8
+wfdb==4.3.0
+neurokit2==0.2.13
+scikit-learn==1.8.0

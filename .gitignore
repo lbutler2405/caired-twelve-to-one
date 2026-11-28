@@ -1,0 +1,27 @@
+# Never commit data, derived data, model weights or outputs
+data/
+runs/
+cache/
+logs/
+backups/
+outputs/
+models/
+*.npy
+*.npz
+*.keras
+*.h5
+*.csv
+*.csv.gz
+*.parquet
+*.pkl
+*.json
+!*.schema.json
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+figures/
+dashboard/examples/uploads/
+dashboard/examples/reports/
+dashboard/params/
+checks/**/frozen_sha256.txt

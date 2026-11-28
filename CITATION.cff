@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below and the data sources listed in README.md."
+title: "CAIRED: analysis code for detection of coded coronary heart disease from Lead I of the 12-lead ECG"
+type: software
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/lbutler2405/caired-twelve-to-one"
+authors:
+  - family-names: Borg
+    given-names: Dora L.
+    affiliation: "University of Malta"
+  - family-names: Scerri
+    given-names: Kenneth
+    affiliation: "University of Malta"
+    orcid: "https://orcid.org/0000-0002-2833-1704"
+  - family-names: Butler
+    given-names: Liam
+    affiliation: "University of Malta"
+    orcid: "https://orcid.org/0000-0001-5880-2282"
+preferred-citation:
+  type: article
+  title: "Lead I versus the 12-Lead Electrocardiogram for Deep Learning Detection of Coded Coronary Heart Disease in Hospital Patients"
+  authors:
+    - family-names: Borg
+      given-names: Dora L.
+    - family-names: Scerri
+      given-names: Kenneth
+    - family-names: Butler
+      given-names: Liam
+  journal: "Electronics"
+  year: 2026

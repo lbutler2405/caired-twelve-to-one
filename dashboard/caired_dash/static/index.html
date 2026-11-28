@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAIRED ECG report</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>CAIRED ECG report</h1>
+    <p class="banner">Research prototype for research use only. Not a medical device and not for clinical decisions.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1. Upload an ECG</h2>
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" multiple accept=".hea,.dat,.zip,.csv,.txt,.mat">
+      <span class="drop-main">Drop the file here or choose a file</span>
+      <span class="drop-sub">12-lead or Lead I: WFDB record (.hea and .dat, or both in a .zip), CSV with lead names as
+        column headers, Apple Watch ECG export (.csv) or PhysioNet/CinC 2017 (.mat). At least 10 s.</span>
+      <span id="chosen" class="chosen"></span>
+    </label>
+
+    <p class="small examples" id="examples"></p>
+    <div class="grid">
+      <label>Age (years)<input id="age" type="number" min="18" max="110" placeholder="optional"></label>
+      <label>Sex
+        <select id="sex"><option value="">not given</option><option value="F">female</option><option value="M">male</option></select>
+      </label>
+      <label>Sampling rate (Hz)<input id="fs" type="number" min="100" max="2000" placeholder="CSV or .mat"></label>
+      <label>Units
+        <select id="units"><option value="">detect</option><option value="mV">millivolts</option><option value="uV">microvolts</option></select>
+      </label>
+    </div>
+    <p class="small">Age and sex are used only to compare the result with age and sex alone. Names, dates and every other
+      field in the file are removed on upload. The file is processed in memory, any temporary file is deleted at once and
+      nothing is stored.</p>
+    <button id="go" disabled>Make the report</button>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section id="out" class="card" hidden>
+    <h2>2. Result</h2>
+    <div id="results"></div>
+    <ul id="flags" class="flags"></ul>
+    <div class="actions">
+      <a id="download" class="button" download>Download the PDF report</a>
+      <span id="rid" class="small"></span>
+    </div>
+    <object id="pdf" type="application/pdf" aria-label="PDF report">
+      <p class="small">This browser cannot show the PDF here. Use the download link above.</p>
+    </object>
+  </section>
+
+  <section class="card about">
+    <h2>About</h2>
+    <p>Two deep residual networks of identical design, one using all 12 leads and one Lead I alone, trained on the most
+      recent ECG of 127,190 adults in MIMIC-IV and tested in 31,777 holdout patients (AUC 0.856 and 0.823). The score
+      estimates the probability of coded coronary artery disease or coronary heart disease. It is calibrated to a hospital
+      population in which 21.8% had the disease, also rises with heart failure and other structural heart disease, and
+      has not been validated on consumer devices. In the paper, a high result pointed to cardiac assessment rather than a
+      coronary diagnosis.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
