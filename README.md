@@ -24,8 +24,6 @@ Anyone running the code needs their own access to the data through PhysioNet.
   `machine_measurements.csv`. Unpacked it takes about 152 GB.
 - For the robustness analysis only, the MIT-BIH Noise Stress Test Database and the training set of the
   PhysioNet/Computing in Cardiology Challenge 2017.
-- For an exploratory external check that is not part of the paper, the PTB Diagnostic ECG Database
-  and the Chongqing acute coronary syndrome data set.
 
 The code expects this layout under `data/`, which git ignores.
 
@@ -34,8 +32,6 @@ data/raw/mimic-iv-3.1/hosp/*.csv.gz
 data/raw/mimic-iv-ecg-diagnostic-electrocardiogram/{files/,record_list.csv,machine_measurements.csv}
 data/raw/nstdb/
 data/raw/cinc2017/training2017/
-data/external/ptbdb/ptb-diagnostic-ecg-database-1.0.0/
-data/external/chongqing/
 ```
 
 Scripts find the repository from `CAIRED_ROOT` (by default the folder above the script) and the data from
@@ -101,7 +97,6 @@ and will not overwrite their output.
 | Smaller network | `train.py --which {12lead,lead1} --run-id cnn1 --arch cnn`, `evaluate_holdout.py --run-id cnn1`, `compare_cnn.py` |
 | Retraining without infarction | `checks/2026-11-26_step56_nomi_training/build_exclusion.py`, `train.py ... --run-id nomi1 --exclude-subjects ...` and the size-matched control `--run-id sizectl1`, then `checks/2026-11-26_step56_nomi_training/analyse_nomi.py` |
 | Further analyses | `analyse_discordant.py`, `analyse_posthoc.py --run-id rebuild1`, `checks/2026-11-26_step61_further_analyses/run_gaps.py`, `checks/2026-11-26_step62_gpu_extras/run_extras.py` and the scripts in `checks/` for structural disease, age as a reference and ensemble recalibration |
-| External check (exploratory, not in the paper) | `checks/2026-11-25_step50_external_poc/build_labels.py`, then `run_external_poc.py` |
 | Figures | the `make_*_figure.py` scripts in `checks/`, after the analyses they plot. They write to `figures/`. |
 
 Small tests of the smaller network are in `checks/2026-11-23_step31_cnn/`, and the dashboard has its own in
@@ -121,6 +116,13 @@ Please cite the paper (see `CITATION.cff`) and the data.
 - Moody GB, Muldrow WE, Mark RG. A noise stress test for arrhythmia detectors. Computers in Cardiology 1984;11:381-384.
 - Clifford GD, Liu C, Moody B, et al. AF classification from a short single lead ECG recording. The PhysioNet/Computing
   in Cardiology Challenge 2017. Computing in Cardiology 2017;44.
+
+## Acknowledgements
+
+We thank the MIT Laboratory for Computational Physiology and Beth Israel Deaconess Medical Center for making
+MIMIC-IV and MIMIC-IV-ECG available through PhysioNet. This research was funded by the Research, Innovation &
+Development Trust (RIDT) of the University of Malta with the support of the Beating Hearts Foundation (grant
+UM-E25LO10).
 
 ## Licence
 
